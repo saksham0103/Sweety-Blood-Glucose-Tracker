@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const requireAuth = require('../middleware/auth');
+const { requireRole } = require('../middleware/auth');
+const { listPatients, patientReport } = require('../controllers/doctorController');
+const discovery = require('../controllers/doctorDiscoveryController');
+router.use(requireAuth, requireRole('doctor'));
+router.get('/profile', discovery.getProfile);
+router.put('/profile', discovery.updateProfile);
+router.get('/requests', discovery.listRequests);
+router.post('/requests/:requestId/respond', discovery.respondRequest);
+router.delete('/patients/:patientId/connection', discovery.doctorDisconnect);
+router.get('/patients', listPatients);
+router.get('/patients/:patientId/reports/:type', patientReport);
+module.exports = router;
